@@ -24,7 +24,6 @@ const defaultRouter = createBrowserRouter([
               { path: "/signup", element: <SignupPage /> },
             ],
           },
-
           { path: "/blogs/:id", element: <BlogDetailPage /> },
           { path: "*", element: <ErrorPage /> },
         ],
