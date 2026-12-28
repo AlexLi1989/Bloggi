@@ -13,11 +13,10 @@ if (!connectionString) {
 const url = new URL(connectionString);
 
 const pool = new Pool({
-  host: url.hostname,
-  port: Number(url.port || 5432),
-  database: decodeURIComponent(url.pathname.slice(1)),
-  user: decodeURIComponent(url.username),
-  password: decodeURIComponent(url.password),
+  connectionString,
+  ssl: connectionString?.includes("localhost")
+    ? false
+    : { rejectUnauthorized: false },
 });
 
 const adapter = new PrismaPg(pool);
